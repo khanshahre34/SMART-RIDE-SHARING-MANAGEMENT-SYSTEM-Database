@@ -1,21 +1,19 @@
-# SafeRide — HCI working web prototype
+# SafeHer Ride — HCI prototype
+Women-first ride booking, with safety for all participants. Academic frontend only. No actual identity checks, emergency dispatch, GPS, SMS, authentication or payments. Use fictional data only. The role selector is a demonstration switch, not access control. The preapproved sample drivers are fictional fixtures; the separate driver registration workflow requires approval before accepting requests. Location updates are manually simulated. Trusted contact monitor is local to the same browser, not a remote link.
 
-## Run in VS Code
-Extract SafeRide.zip, open the SafeRide folder in VS Code, and open index.html in a browser. Alternatively use the Live Server extension. No npm packages or backend required.
+## Run
+Extract ZIP, open folder in VS Code, install Live Server, right-click index.html > Open with Live Server. No dependencies. Use one browser profile. Help & HCI > Reset demo data clears the sample session.
 
-## Demonstration
-1. Passenger: enter destination, offer fare, optionally choose female driver preference, compare offers and review sample driver documents.
-2. Accept an offer, note PIN, mark arrival, try incorrect PIN then correct PIN.
-3. Complete ride, record simulated payment and rating, view My Rides.
-4. Submit a harassment report or simulated SOS. Switch to Admin, open Reports and resolve it.
-5. Review sample verification, contrast mode, keyboard navigation and Help & HCI.
-6. For fare negotiation: create another request without female-driver preference, switch to Driver, send a counteroffer, return to Passenger and accept it.
+## Demo sequence
+1. Passenger > Safety Center > Add contact (e.g. Demo Sister).
+2. Home > enter destination, select female-only option if desired, keep automatic sharing checked, find drivers, view profile and accept offer.
+3. Switch to Trusted Contact workspace to see the shared booking. Return to Passenger, simulate arrival and enter the displayed PIN. Try a wrong PIN first.
+4. Simulate location updates; check Trusted Contact monitor. Try route deviation, check-in, SOS (demo only), report and pause sharing. Re-enable if desired.
+5. Simulate destination arrival, save demo payment and rating. Sharing ends.
+6. Driver > Registration > complete eight fictional evidence checks > Submit. Admin > Verification > Review documents > Approve. Driver can go online and accept eligible new requests. Admin > Reports reviews demo incidents.
 
-## Scope
-Frontend-only provisional academic prototype. Role switching is a demo control, not authentication. Data stays in this browser. No live GPS, actual booking, real identity verification, external messaging, actual payment or emergency dispatch. English interface. Use fictional data only. Survey results have not yet been received; revise after analyzing actual responses. No guarantee of marks or complete accessibility compliance.
+## HCI evidence and user testing
+See Help & HCI for Nielsen's ten heuristics and additional principles. Test tasks: add contact; book female-only ride; identify vehicle and verification details; recover from wrong PIN; find SOS; pause sharing; complete trip; submit driver checks. Record success, time, errors, assistance and user comments. Ask users to rate ease, clarity, perceived safety, control and satisfaction on a 1–5 scale. Do not fabricate responses. Compare findings to survey and revise design. Accessibility features include keyboard focus, labeled fields, high contrast toggle and reduced motion; formal accessibility conformance not assessed.
 
-## HCI evidence and usability test
-Help & HCI maps Nielsen's ten heuristics, Fitts's law, Hick's law, Gestalt grouping and accessibility to features. Give participants tasks: book a ride, find driver verification, negotiate, retry incorrect PIN, report harassment, cancel a ride, find receipt and navigate with keyboard. Record success, time, errors, assistance and feedback. Do not fabricate results. Compare before/after changes after actual testing.
-
-## Verification
-JavaScript syntax checked with Node.js. Full interactive browser testing and formal accessibility evaluation remain to be done.
+## Verification status
+JavaScript syntax checked with Node. Browser automation attempted but environment blocked local navigation; end-to-end testing remains pending. Real safety features require secure backend, consent-based sharing, identity verification services, authenticated roles, data protection and operational emergency response.
