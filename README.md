@@ -1,19 +1,20 @@
-# SafeHer Ride — HCI prototype
-Women-first ride booking, with safety for all participants. Academic frontend only. No actual identity checks, emergency dispatch, GPS, SMS, authentication or payments. Use fictional data only. The role selector is a demonstration switch, not access control. The preapproved sample drivers are fictional fixtures; the separate driver registration workflow requires approval before accepting requests. Location updates are manually simulated. Trusted contact monitor is local to the same browser, not a remote link.
+# SafeHer Ride 9 — targeted usability revision
 
-## Run
-Extract ZIP, open folder in VS Code, install Live Server, right-click index.html > Open with Live Server. No dependencies. Use one browser profile. Help & HCI > Reset demo data clears the sample session.
+Based on the uploaded Version 8 source. Existing portals and workflow retained. This is an academic frontend simulation, not a production safety service.
 
-## Demo sequence
-1. Passenger > Safety Center > Add contact (e.g. Demo Sister).
-2. Home > enter destination, select female-only option if desired, keep automatic sharing checked, find drivers, view profile and accept offer.
-3. Switch to Trusted Contact workspace to see the shared booking. Return to Passenger, simulate arrival and enter the displayed PIN. Try a wrong PIN first.
-4. Simulate location updates; check Trusted Contact monitor. Try route deviation, check-in, SOS (demo only), report and pause sharing. Re-enable if desired.
-5. Simulate destination arrival, save demo payment and rating. Sharing ends.
-6. Driver > Registration > complete eight fictional evidence checks > Submit. Admin > Verification > Review documents > Approve. Driver can go online and accept eligible new requests. Admin > Reports reviews demo incidents.
+## Changes
+- Three fictional pre-approved fleet members offer different fares; passengers must explicitly select one. The same driver portal operates the selected fictional identity; it is not an independent multi-driver account system. Registered demo drivers must submit evidence and be approved before sending their own offer. Driver acceptance now sends an offer, rather than assigning the passenger automatically.
+- Female-only, prefer female, any verified driver choices on booking and profile. Female-only never automatically changes to a male driver. A labeled demo availability control tests the no-female case.
+- Read-only connected progress steps. Driver performs arrival, PIN and completion actions.
+- Completed ride opens prominent payment and rating action on passenger home; other passenger pages show pending-payment banner. Driver/admin history records use the shared trip record.
+- Phone fields accept the local Pakistani pattern 03 plus nine digits or 923 plus nine digits, with numeric filtering and maximum length inherited from v8. Optional empty profile phone remains allowed.
+- Existing 25 approximate local location suggestions remain available without an online search. Search online addresses explicitly calls the Photon public demo geocoder and filters Pakistani results; users choose a result and the existing map/route flow receives its coordinates. Public service availability is not guaranteed. Typed addresses are sent to Photon when the button is clicked; use fictional or public places. Map/routing dependencies and fallback are retained.
+- Updated portfolio and screenshots, issue log and targeted test script. Earlier screenshots and test logs are historical.
 
-## HCI evidence and user testing
-See Help & HCI for Nielsen's ten heuristics and additional principles. Test tasks: add contact; book female-only ride; identify vehicle and verification details; recover from wrong PIN; find SOS; pause sharing; complete trip; submit driver checks. Record success, time, errors, assistance and user comments. Ask users to rate ease, clarity, perceived safety, control and satisfaction on a 1–5 scale. Do not fabricate responses. Compare findings to survey and revise design. Accessibility features include keyboard focus, labeled fields, high contrast toggle and reduced motion; formal accessibility conformance not assessed.
+## Technical verification
+`Tests/test_v9.py` exercises actual HTML controls in Chromium using in-memory storage and mocked network responses. It tests the new phone format, preferences, multiple offers, explicit selection, no-female availability, driver PIN and completion, passenger payment and histories. It is not full navigation or human usability testing. Local URL navigation was blocked by the environment. Run the website with Live Server and test real Photon/map/GPS access manually. Old test scripts target earlier workflows and may need adaptation.
 
-## Verification status
-JavaScript syntax checked with Node. Browser automation attempted but environment blocked local navigation; end-to-end testing remains pending. Real safety features require secure backend, consent-based sharing, identity verification services, authenticated roles, data protection and operational emergency response.
+## Research and academic limits
+The instructor's PDF specifies actual observations, 5–7 interviews, surveys, concept sketches, low-fidelity prototype, formative testing, high-fidelity iteration, summative comparative testing and accessibility checks. The package contains provisional design documentation and research templates, not fabricated results. Confirm HTML is acceptable in place of Figma/XD/Sketch. Native Figma project, human testing, secure authentication, independent driver accounts, remote live tracking, real identity verification, actual payments and dispatch are not implemented.
+
+Online search reference: https://github.com/komoot/photon (public demo server, reasonable use only, availability not guaranteed).
