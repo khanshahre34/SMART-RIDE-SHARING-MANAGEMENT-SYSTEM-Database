@@ -13,7 +13,7 @@ $('back').onclick=()=>{storeDraft();if(trail.length)window.history.back();else g
 $('logout').onclick=()=>{storeDraft();modal('Leave this portal?',`<p>Your demo records and trip will remain saved.</p><div class="row"><a id="exitconfirm" class="portal-link" href="index.html">Exit to home</a>${b('Stay here','dismiss','secondary')}</div>`);$('exitconfirm').addEventListener('click',()=>endRoleSession());};
 document.addEventListener('submit',e=>{if(e.target.id==='booking'&&$('pickup').value.trim()&&$('dest').value.trim()&&$('pickup').value.trim().toLowerCase()!==$('dest').value.trim().toLowerCase()){/* Clear draft only after successful booking in experience layer. */}},true);
 // Refresh local shared records on return from another portal/tab. Never claim cross-device tracking.
-window.addEventListener('storage',e=>{if(e.key==='safeher_v2'&&!$('modal').open){storeDraft();try{const updated=JSON.parse(e.newValue||'{}');const role=s.role,page=s.page;s={...seed,...updated,role,page};render()}catch{}}});
+window.addEventListener('storage',e=>{if(e.key==='safeher_v12'&&!$('modal').open){storeDraft();try{const updated=JSON.parse(e.newValue||'{}');const role=s.role,page=s.page;s={...seed,...updated,role,page};render()}catch{}}});
 enhance();
 
-window.addEventListener('pageshow',()=>{if(!$('modal').open){try{const updated=JSON.parse(localStorage.getItem('safeher_v2')||'{}');const role=s.role,page=s.page;storeDraft();s={...seed,...updated,role,page};render()}catch{}}});
+window.addEventListener('pageshow',()=>{if(!$('modal').open){try{const updated=JSON.parse(localStorage.getItem('safeher_v12')||'{}');const role=s.role,page=s.page;storeDraft();s={...seed,...updated,role,page};render()}catch{}}});
